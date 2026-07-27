@@ -52,8 +52,9 @@ except ImportError:
 
 QR = Tk()
 QR.title("QR-Code Application")
-QR.geometry("560x620+450+100")
-QR.resizable(False, False)
+QR.geometry("560x760+450+100")
+QR.minsize(900, 900)
+QR.resizable(True, True)
 QR.configure(bg="#eaf4fb")
 
 STYLE_BG = "#eaf4fb"
@@ -153,8 +154,8 @@ ttk.Spinbox(options_frame, from_=4, to=20, textvariable=box_var, width=5).grid(r
 # ---------------------------------------------------------------------------
 
 preview_frame = Frame(QR, bg="white", bd=1, relief=SOLID)
-preview_frame.pack(pady=15)
-preview_label = Label(preview_frame, text="QR preview will appear here", width=30, height=12, bg="white", fg="#999")
+preview_frame.pack(pady=10)
+preview_label = Label(preview_frame, text="QR preview will appear here", width=32, height=8, bg="white", fg="#999")
 preview_label.pack()
 
 _current_preview_img = None  # keep a reference so it isn't garbage-collected
